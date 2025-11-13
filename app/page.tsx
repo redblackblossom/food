@@ -107,10 +107,12 @@ const QUESTIONS = [
 // 유틸: 점수 합산
 const emptyScore = Object.keys(CATS).reduce((acc, k) => ({ ...acc, [k]: 0 }), {} as Record<keyof typeof CATS, number>);
 
-function addScore(base: Record<string, number>, delta: Record<string, number>) {
+function addScore(base: Record<string, number>, delta: Partial<Record<string, number>>) {
   const out: Record<string, number> = { ...base };
   Object.entries(delta).forEach(([k, v]) => {
-    out[k] = (out[k] || 0) + v;
+    if (v !== undefined) {  // undefined 체크 추가
+      out[k] = (out[k] || 0) + v;
+    }
   });
   return out;
 }

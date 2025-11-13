@@ -243,14 +243,6 @@ export default function ReplacementFoodQuiz() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
-                  <div className="flex justify-center">
-                    <img 
-                      src="/image.png" 
-                      alt="결과 이미지" 
-                      className="w-48 h-48 object-contain rounded-2xl"
-                    />
-                  </div>
-
                   <div className="text-sm text-sky-900/70">답변을 기반으로 상위 카테고리 3가지를 추려서 식품을 제안해요. (건강기능식품 ➜ 대체 식품)</div>
 
                   <div className="grid gap-4 md:grid-cols-3">
@@ -289,6 +281,15 @@ export default function ReplacementFoodQuiz() {
                   <div className="flex items-center justify-between gap-2">
                     <div className="text-xs text-sky-800/70">* 본 테스트는 일반 정보 제공이며, 치료/진단 목적이 아닙니다.</div>
                     <Button variant="outline" onClick={resetAll} className="gap-2 border-sky-200 text-sky-800 hover:bg-sky-50"><RotateCcw className="h-4 w-4"/>다시 하기</Button>
+                  </div>
+
+                  {/* 이미지를 맨 아래에 전체 너비로 표시 */}
+                  <div className="w-full">
+                    <img 
+                      src="/image.png" 
+                      alt="결과 이미지" 
+                      className="w-full h-auto object-contain rounded-2xl"
+                    />
                   </div>
                 </CardContent>
               </Card>

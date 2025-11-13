@@ -107,11 +107,11 @@ const QUESTIONS = [
 // 유틸: 점수 합산
 const emptyScore = Object.keys(CATS).reduce((acc, k) => ({ ...acc, [k]: 0 }), {} as Record<keyof typeof CATS, number>);
 
-function addScore(base: Record<string, number>, delta: Partial<Record<string, number>>) {
+function addScore(base: Record<string, number>, delta: any): Record<string, number> {
   const out: Record<string, number> = { ...base };
   Object.entries(delta).forEach(([k, v]) => {
-    if (v !== undefined) {  // undefined 체크 추가
-      out[k] = (out[k] || 0) + v;
+    if (v !== undefined) { 
+      out[k] = (out[k] || 0) + (v as number);
     }
   });
   return out;
@@ -141,10 +141,12 @@ export default function ReplacementFoodQuiz() {
     nextAnswers[idx] = optionIdx;
 
     // 전체 재계산
-    let nextScores = { ...emptyScore } as Record<string, number>;
+    let nextScores: Record<string, number> = { ...emptyScore };
     QUESTIONS.forEach((qq, i) => {
       const ans = nextAnswers[i];
-      if (ans >= 0) nextScores = addScore(nextScores, qq.options[ans].score as Record<string, number>);
+      if (ans >= 0) {
+        nextScores = addScore(nextScores, qq.options[ans].score);
+      }
     });
 
     setAnswers(nextAnswers);
@@ -241,6 +243,14 @@ export default function ReplacementFoodQuiz() {
                   </CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-6">
+                  <div className="flex justify-center">
+                    <img 
+                      src="/image.png" 
+                      alt="결과 이미지" 
+                      className="w-48 h-48 object-contain rounded-2xl"
+                    />
+                  </div>
+
                   <div className="text-sm text-sky-900/70">답변을 기반으로 상위 카테고리 3가지를 추려서 식품을 제안해요. (건강기능식품 ➜ 대체 식품)</div>
 
                   <div className="grid gap-4 md:grid-cols-3">
@@ -279,13 +289,6 @@ export default function ReplacementFoodQuiz() {
                   <div className="flex items-center justify-between gap-2">
                     <div className="text-xs text-sky-800/70">* 본 테스트는 일반 정보 제공이며, 치료/진단 목적이 아닙니다.</div>
                     <Button variant="outline" onClick={resetAll} className="gap-2 border-sky-200 text-sky-800 hover:bg-sky-50"><RotateCcw className="h-4 w-4"/>다시 하기</Button>
-                  </div>
-                  <div className="flex justify-center">
-                    <img 
-                      src="/image.png" 
-                      alt="결과 이미지" 
-                      className="w-200 h-200 object-contain"
-                    />
                   </div>
                 </CardContent>
               </Card>
